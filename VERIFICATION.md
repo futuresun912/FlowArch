@@ -40,5 +40,20 @@ On a clean virtualenv with the newest packages (torch 2.15, transformers 5.27, d
 
 ## 4. End to end from scratch (Llama-2-7B)
 
-The release code also rebuilt the teachers (10 anchors, 4,369 energy evaluations, 61 min) before training and deployment. Its results
-are added to this file when the run completes.
+Here the release code rebuilt everything, teachers included (10 anchors, 4,369 energy evaluations, 61 min), then trained the generator
+(seed 0, 180 s) and deployed it:
+
+| budget | release, from scratch | paper (mean +- std, 3 seeds) |
+|---|---|---|
+| 0.85 | 8.375 | 8.36 +- 0.01 |
+| 0.75 | 9.787 | 9.91 +- 0.01 |
+
+The teacher search is stochastic, so its trajectory differs from the paper's run (anchor energies are within a few percent, some lower,
+some higher). The deployed models land at the paper's level. The compressed 0.75 model (`--save`) has PPL 9.788 and a 1.26x prefill
+speedup (batch 4 x 512).
+
+## 5. Latency budget (Llama-2-7B, idle GPU)
+
+`latency.cost_table` measured 122 per-layer options. The dense architecture's predicted cost is 1.004 (should be 1.0). On 16 teacher
+architectures, predicted latency fraction (sum of option costs) vs measured: max |error| 0.012, mean 0.005 (paper: <= 0.024). The
+budget constraint therefore holds in measured prefill time.
