@@ -2,6 +2,9 @@
 
 **Conditional Architecture Generation for One-Shot LLM Compression** (AAAI 2027), code name **FlowArch**.
 
+Lu Sun<sup>1,3</sup>, Motoki Shiga<sup>1,3</sup>, Jun Sakuma<sup>2,3</sup>
+<sup>1</sup>Tohoku University, <sup>2</sup>Institute of Science Tokyo, <sup>3</sup>RIKEN AIP
+
 FlowArch trains **one budget-conditional generator** per backbone. Queried at any target budget, it returns a structured
 compressed architecture (which attention sublayers to drop, how many FFN neuron groups to remove per layer, and the rank of a
 low-rank repair of the removed FFN slice). It needs **no retraining per budget** and **no fine-tuning** of the LLM.
@@ -127,4 +130,11 @@ requirements.txt, pyproject.toml
 
 ## Citation
 
-The BibTeX entry will be added when the AAAI-27 proceedings are published.
+```bibtex
+@inproceedings{sun2027onegenerator,
+  title     = {One Generator, Any Budget: Conditional Architecture Generation for One-Shot {LLM} Compression},
+  author    = {Sun, Lu and Shiga, Motoki and Sakuma, Jun},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}
+```
