@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flowarch"
+version = "1.0.0"
+description = "One Generator, Any Budget: conditional architecture generation for one-shot LLM compression"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.4", "transformers>=4.56", "datasets>=3.0", "accelerate>=1.0", "numpy>=1.24"]
+
+[tool.setuptools]
+packages = ["flowarch"]
