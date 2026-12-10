@@ -2,7 +2,7 @@
 
 **Conditional Architecture Generation for One-Shot LLM Compression** (AAAI 2027), code name **FlowArch**.
 
-Lu Sun<sup>1,3</sup>, Motoki Shiga<sup>1,3</sup>, Jun Sakuma<sup>2,3</sup>
+Lu Sun<sup>1,3</sup>, Motoki Shiga<sup>1,3</sup>, Jun Sakuma<sup>2,3</sup><br>
 <sup>1</sup>Tohoku University, <sup>2</sup>Institute of Science Tokyo, <sup>3</sup>RIKEN AIP
 
 FlowArch trains **one budget-conditional generator** per backbone. Queried at any target budget, it returns a structured
